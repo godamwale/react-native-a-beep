@@ -1,55 +1,49 @@
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-        jcenter()
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:8.2.2'
-    }
+plugins {
+    id("com.android.library")
 }
 
-apply plugin: 'com.android.library'
-
 android {
-    namespace 'com.trietho'
-    compileSdkVersion 35
-    buildToolsVersion "35.0.0"
+    namespace "com.trietho"
+    compileSdk 35
 
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 35
+        minSdk 21
+        targetSdk 35
         versionCode 1
         versionName "1.0"
-    }
-
-    lintOptions {
-        abortOnError false
+        consumerProguardFiles "proguard-rules.pro"
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true   // ✅ Fix 16KB page size issue
+        }
+    }
+
+    buildFeatures {
+        buildConfig = false
+    }
+
+    lint {
+        abortOnError false
+    }
 }
 
 repositories {
-    mavenLocal()
-    maven {
-        url "$rootDir/../node_modules/react-native/android"
-    }
-    maven {
-        url "$rootDir/../node_modules/jsc-android/dist"
-    }
     google()
     mavenCentral()
-    jcenter()
 }
 
 dependencies {
-    implementation 'com.facebook.react:react-native:+'
-    testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.mockito:mockito-core:4.6.1'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
-    androidTestImplementation 'androidx.test:runner:1.5.2'
+    implementation("com.facebook.react:react-android")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.mockito:mockito-core:4.6.1")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+    androidTestImplementation("androidx.test:runner:1.5.2")
 }
